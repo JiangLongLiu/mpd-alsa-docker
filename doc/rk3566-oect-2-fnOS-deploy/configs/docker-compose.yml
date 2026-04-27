@@ -1,0 +1,24 @@
+---
+version: '3.8'
+services:
+  mpd-alsa:
+    image: giof71/mpd-alsa:latest
+    container_name: mpd-alsa-rk3566
+    restart: unless-stopped
+    devices:
+    - /dev/snd:/dev/snd
+    ports:
+    - "16600:6600"    # MPD control port
+    - "18000:8000"    # HTTPD stream port
+    environment:
+    - ALSA_OUTPUT_CREATE=yes
+    - ALSA_OUTPUT_NAME=CM108_USB_Sound_Card
+    - ALSA_OUTPUT_DEVICE=hw:Device
+    - USER_MODE=no
+    - MUSIC_DIRECTORY=/music
+    volumes:
+    - ./music:/music:ro
+    - ./db:/db
+    - ./playlists:/playlists
+    - ./log:/log
+    - ./user-config:/user/config
